@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>电脑管理 · Codex 随行</title><link rel="stylesheet" href="/admin.css"><script defer src="/admin.js"></script>
+<main><a href="/">← Codex 随行</a><h1>电脑管理</h1>
+<form hidden><label>管理员账号<input autocomplete="username" name="username" required></label><label>密码<input name="password" type="password" autocomplete="current-password" required></label><button>登录</button></form>
+<section hidden><header><b>已配对的电脑</b><button id="refresh">刷新</button><button id="logout">退出</button></header>
+<div id="list"></div><article><strong>接入新电脑</strong><p>仅在需要运行 Codex 的电脑上安装桥接器，再输入一次性配对码。新码生成后旧码失效。</p><button id="pair">生成配对码</button><output></output></article>
+</section><p role="status"></p></main></html>

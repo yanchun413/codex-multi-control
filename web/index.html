@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Codex 随行</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+<script defer src="/markdown-it.min.js"></script><script defer src="/replies.js"></script><script defer src="/app.js"></script></head>
+<body>
+<section id="gate" hidden><form id="login"><img src="/mark.svg" width="58" alt=""><h1>登录 Codex 随行</h1>
+<label>账号<input name="username" required autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="输入账号"></label>
+<label>密码<input name="password" required type="password" autocomplete="current-password" placeholder="输入密码"></label>
+<p id="error" role="alert"></p><button class="primary">登录</button><a hidden class="checkUpdate" href="https://codex.example.com/download/check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>检查更新</a></form></section>
+<main hidden>
+<div id="遮罩"></div>
+<aside><header><img src="/mark.svg" width="32" alt="">Codex 随行<button data-icon="panel" aria-label="收起侧栏" id="close"></button></header>
+<button id="fresh" data-icon="edit">新对话</button>
+<label id="find" data-icon="search"><input type="search" aria-label="搜索对话" placeholder="搜索对话"></label>
+<nav></nav><a hidden class="checkUpdate" href="https://codex.example.com/download/check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>检查更新</a><button id="computer" type="button" aria-haspopup="dialog">选择电脑</button><footer><b id="avatar"></b><span id="identity"></span><button id="reload" data-icon="refresh" aria-label="刷新列表"></button><button id="out" data-icon="exit" aria-label="退出登录"></button><button hidden type="button" id="settings" aria-label="我的" title="我的" aria-controls="accountPage" data-icon="gear"></button></footer>
+<div class="sidebar-resizer" tabindex="0" role="separator" aria-orientation="vertical" aria-label="对话列表宽度" title="拖动调整对话列表宽度，双击恢复默认"></div>
+</aside>
+<section id="room" class="empty">
+<header><button data-icon="menu" aria-label="对话列表" id="open"></button><button id="title" disabled>Codex 随行</button>
+<button id="sync" data-icon="refresh" aria-label="同步对话" hidden>同步</button><button id="compose" data-icon="edit" aria-label="新对话"></button></header>
+<div id="scroll"><div id="feed"></div></div>
+<div id="welcome"><img width="54" src="/mark.svg" alt=""><h1>今天想做点什么？</h1></div>
+<div id="bottom"><div role="status" id="notice" hidden></div>
+<form id="composer"><div id="files"></div><textarea rows="1" maxlength="8000" aria-label="输入消息" placeholder="给 Codex 发送消息"></textarea>
+<div id="actions"><button type="button" data-icon="plus" aria-label="添加图片" id="attach"></button><input id="picker" type="file" multiple accept="image/jpeg,image/png,image/webp" hidden>
+<span id="hint"></span><button id="send" aria-label="发送" data-icon="up" disabled></button></div></form>
+<div id="recent"></div></div></section></main>
+<section hidden class="subpage" id="accountPage" aria-labelledby="settingsTitle">
+  <div class="settingsHead"><button type="button" id="backMine" aria-label="返回聊天" data-icon="back"></button><h2 id="settingsTitle" tabindex="-1">我的</h2><span></span></div>
+  <div class="accountLine"><img src="/mark.svg" width="44" alt=""><div><strong id="accountName"></strong><small>Codex 随行 · <span id="currentVer"></span></small></div></div>
+  <div class="accountActions"><button id="openUpdates" type="button">应用更新 <small id="updateSummary"></small><span aria-hidden="true">›</span></button></div>
+</section>
+<dialog class="subpage" id="updatePage" aria-labelledby="updateTitle">
+  <div class="settingsHead"><h2 id="updateTitle">应用更新</h2><button type="button" class="cancel" aria-label="返回聊天" data-icon="cross"></button></div>
+  <div class="updateHero"><img src="/mark.svg" width="56" alt=""><h3>Codex 随行</h3><small id="installedVer"></small></div>
+  <section class="transfer">
+    <div class="progressLine"><strong id="updatePhase" aria-live="polite"></strong><b id="percent"></b></div>
+    <progress max="100" value="0" aria-label="下载进度" id="downloadBar"></progress>
+    <p id="downloadSize"></p><p id="updateHint"></p>
+  </section>
+  <a class="updateAction" id="updateAction" href="/download/check">检查更新</a>
+  <button class="cancel" type="button" id="leaveUpdate">返回聊天</button>
+</dialog>
+<dialog id="updateOffer" aria-labelledby="offerTitle">
+  <img src="/mark.svg" width="40" alt=""><h2 id="offerTitle">发现新版本</h2>
+  <p id="offerInfo"></p><p>下载期间可以继续聊天，安装时间由你决定。</p>
+  <div class="offerButtons"><button type="button" class="cancel">取消</button><a class="updateAction" id="confirmUpdate" href="/download/download">更新</a></div>
+</dialog>
+<dialog id="options" aria-label="对话操作">
+<button id="editName" type="button">重命名</button>
+<button id="pin" type="button"></button></dialog>
+<dialog id="nameDialog" aria-labelledby="nameHeading"><form id="rename"><h2 id="nameHeading">重命名对话</h2><input required maxlength="100" aria-label="对话名称"><button class="primary">保存名称</button></form>
+<button class="cancel" type="button">取消</button></dialog>
+<dialog id="picture" aria-label="图片预览">
+<button type="button" class="cancel" aria-label="关闭预览" data-icon="cross"></button>
+<div id="reviewBar"><span id="photoCount" aria-live="polite"></span><button type="button" id="checkPhoto" aria-label="选择这张图片"></button></div>
+<div id="photoStage" tabindex="-1" autofocus><canvas role="img" aria-label="原图"></canvas></div>
+<button type="button" id="zoom" aria-label="放大图片" data-icon="enlarge"></button>
+<span role="status"></span>
+<div id="reviewBottom">
+  <div id="photoStrip" aria-label="候选图片"></div>
+  <div id="reviewActions"><button type="button" id="editPhoto" disabled>编辑</button><button type="button" id="confirmPhotos">完成</button></div>
+</div>
+</dialog>
+<dialog id="computers" aria-labelledby="computersTitle"><h3 id="computersTitle">切换电脑</h3><div></div><button>取消</button></dialog></body></html>
